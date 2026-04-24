@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zulfiqar Loves Tafseer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;700&display=swap');
+        body, html { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background-color: #050005; color: #fff; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        #canvas-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle, #2b0000 0%, #050005 100%); }
+        .hero h1 { font-family: 'Great Vibes', cursive; font-size: 4.5rem; color: #ff4d6d; text-shadow: 0 0 20px #ff4d6d; margin: 10px; }
+        .content-section { padding: 60px 20px; max-width: 800px; margin: auto; text-align: center; }
+        .photo-box { border: 10px solid #fff; padding: 5px; background: #fff; transform: rotate(-2deg); box-shadow: 0 15px 50px rgba(255, 77, 109, 0.3); margin: 40px 0; }
+        .photo-box img { width: 100%; display: block; }
+        .letter-text { font-size: 1.3rem; line-height: 2; margin: 30px 0; background: rgba(255, 255, 255, 0.05); padding: 35px; border-radius: 20px; border-left: 5px solid #ff4d6d; }
+        .proposal-container { height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #000; }
+        .btn-main { padding: 20px 50px; font-size: 2.2rem; background: #ff4d6d; border: none; color: white; border-radius: 50px; cursor: pointer; font-family: 'Great Vibes', cursive; box-shadow: 0 0 30px #ff4d6d; }
+        #secret-message { display: none; text-align: center; animation: fadeIn 2s ease; }
+        .signature { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #ff4d6d; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-hearts"></canvas>
+
+    <audio id="mySong" preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="hero">
+        <h1>Syeda Tafseer Zehra Naqvi</h1>
+        <p>Ek Chota Sa Paigham... ↓</p>
+    </div>
+
+    <div class="content-section">
+        <div class="photo-box"><img src="pic1.jpg"></div>
+        <div class="letter-text">
+            Tafseer, tumhare aane se meri zindagi mein wo rang aaye hain jo maine kabhi khuwab mein bhi nahi dekhe thay.
+        </div>
+        <div class="photo-box"><img src="pic2.png"></div>
+        <div class="letter-text">"Batwa main rakhoon teri sambhaal ke nishaniyan..."</div>
+    </div>
+
+    <div class="proposal-container">
+        <div id="before-click">
+            <button class="btn-main" id="playBtn">Click Here, My Life</button>
+        </div>
+
+        <div id="secret-message">
+            <h1 style="font-family: 'Great Vibes', cursive; color: #ff4d6d;">Will You Stay With Me Forever?</h1>
+            <div class="signature">Syed Zulfiqar Mehdi Naqvi</div>
+        </div>
+    </div>
+
+    <script>
+        const song = document.getElementById("mySong");
+        const btn = document.getElementById("playBtn");
+
+        btn.addEventListener("click", function() {
+            // Force play with a user gesture
+            song.play().then(() => {
+                console.log("Playback started!");
+            }).catch(e => {
+                console.log("Playback failed:", e);
+            });
+
+            document.getElementById('before-click').style.display = 'none';
+            document.getElementById('secret-message').style.display = 'block';
+            startHearts();
+        });
+
+        function startHearts() {
+            const canvas = document.getElementById('canvas-hearts');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let hearts = [];
+            for(let i=0; i<40; i++) hearts.push({ x: Math.random()*canvas.width, y: canvas.height+20, size: Math.random()*10+5, speed: Math.random()*2+1 });
+            function draw() {
+                ctx.clearRect(0,0,canvas.width,canvas.height);
+                ctx.fillStyle = '#ff4d6d';
+                hearts.forEach(h => {
+                    ctx.beginPath(); ctx.arc(h.x, h.y, h.size, 0, Math.PI*2); ctx.fill();
+                    h.y -= h.speed; if(h.y < -20) h.y = canvas.height+20;
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+    </script>
+</body>
+</html>
